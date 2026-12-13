@@ -20,14 +20,14 @@
         <h2>Установить хаб</h2>
         <p class="description">Скачайте архив для своей системы, распакуйте его и запустите <code>OSC.Hub.Launcher</code>. Если хосту нужна среда .NET, лаунчер предложит её установить.</p>
         <div class="actions">
-          <a id="download-windows" class="btn primary" hidden href="https://github.com/OSC-Hub-Modules/OSC_Hub/releases/latest/download/OSC_Hub-win-x64.zip">Windows x64</a>
-          <a id="download-linux" class="btn primary" hidden href="https://github.com/OSC-Hub-Modules/OSC_Hub/releases/latest/download/OSC_Hub-linux-x64.tar.gz">Linux x64</a>
-          <a class="btn" href="https://github.com/OSC-Hub-Modules/OSC_Hub/releases">Релизы на GitHub</a>
+          <a id="download-windows" class="btn primary" hidden>Windows x64</a>
+          <a id="download-linux" class="btn primary" hidden>Linux x64</a>
+          <a class="btn" href="https://github.com/mihannnik/OSC-Hub/releases">Релизы на GitHub</a>
         </div>
       </article>
       <article class="card">
         <h2>Веб-панель</h2>
-        <p class="description">Панель подключается к запущенному хабу на этом компьютере. Её можно установить как приложение из меню Chrome или Edge.</p>
+        <p class="description">Панель подключается к запущенному хабу с поддержкой PWA. Её можно установить как приложение из меню Chrome или Edge.</p>
         <a class="btn primary" href="./panel/">Открыть панель</a>
       </article>
     </section>
@@ -136,14 +136,20 @@
     }
 
     function loadDownloads() {
-      releaseRequest ??= fetch('https://api.github.com/repos/OSC-Hub-Modules/OSC_Hub/releases/latest')
+      releaseRequest ??= fetch('https://api.github.com/repos/mihannnik/OSC-Hub/releases/latest')
         .then(response => response.ok ? response.json() : null)
         .then(release => {
           if (!Array.isArray(release?.assets)) return;
-          for (const id of ['download-windows', 'download-linux']) {
+          const windows = release.assets.find(asset => asset.name === 'OSC_Hub-win-x64.zip')
+            ?? release.assets.find(asset => /-win-x64-self-contained\.zip$/i.test(asset.name))
+            ?? release.assets.find(asset => /-win-x64-framework-dependent\.zip$/i.test(asset.name));
+          const linux = release.assets.find(asset => asset.name === 'OSC_Hub-linux-x64.tar.gz');
+          for (const [id, asset] of [['download-windows', windows], ['download-linux', linux]]) {
+            if (!asset?.browser_download_url?.startsWith('https://github.com/mihannnik/OSC-Hub/releases/download/'))
+              continue;
             const link = document.getElementById(id);
-            const name = new URL(link.href).pathname.split('/').pop();
-            link.hidden = !release.assets.some(asset => asset.name === name);
+            link.href = asset.browser_download_url;
+            link.hidden = false;
           }
         })
         .catch(() => {});
