@@ -3,17 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OSC Hub Modules</title>
+  <title>OSC Hub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="page">
     <header class="header">
-      <h1>OSC Hub Modules</h1>
-      <p class="subtitle">Установка модулей одной кнопкой. Требуется OSC Hub для Windows.</p>
+      <h1>OSC Hub</h1>
+      <nav class="tabs" aria-label="Разделы сайта">
+        <a href="#hub" aria-current="page">Хаб</a>
+        <a href="#modules">Модули</a>
+      </nav>
     </header>
-    <div id="catalog"></div>
-    <p id="fallback" class="fallback" hidden>Не удалось загрузить каталог.</p>
+    <section id="hub" class="grid" aria-label="Хаб">
+      <article class="card">
+        <h2>Установить хаб</h2>
+        <p class="description">Скачайте архив для своей системы, распакуйте его и запустите <code>OSC.Hub.Launcher</code>. Если хосту нужна среда .NET, лаунчер предложит её установить.</p>
+        <div class="actions">
+          <a id="download-windows" class="btn primary" hidden href="https://github.com/OSC-Hub-Modules/OSC_Hub/releases/latest/download/OSC_Hub-win-x64.zip">Windows x64</a>
+          <a id="download-linux" class="btn primary" hidden href="https://github.com/OSC-Hub-Modules/OSC_Hub/releases/latest/download/OSC_Hub-linux-x64.tar.gz">Linux x64</a>
+          <a class="btn" href="https://github.com/OSC-Hub-Modules/OSC_Hub/releases">Релизы на GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Веб-панель</h2>
+        <p class="description">Панель подключается к запущенному хабу на этом компьютере. Её можно установить как приложение из меню Chrome или Edge.</p>
+        <a class="btn primary" href="./panel/">Открыть панель</a>
+      </article>
+    </section>
+    <section id="modules" class="section" aria-label="Модули" hidden>
+      <p class="subtitle">Модули и обновления SDK устанавливаются в запущенный OSC Hub.</p>
+      <div id="catalog" aria-busy="false"></div>
+      <p id="fallback" class="fallback" role="status" hidden></p>
+    </section>
+    <noscript><p class="fallback">Для загрузки списка модулей включите JavaScript.</p></noscript>
   </main>
   <script>
     function installHref(entry) {
@@ -30,21 +53,28 @@
 
     function renderCard(entry, installLabel) {
       const minHost = entry.minHostVersion
-        ? `<p class="meta">min host v${entry.minHostVersion}</p>`
+        ? `<p class="meta">Требуется хаб v${escapeHtml(entry.minHostVersion)} или новее</p>`
         : '';
+      const repo = /^[\w.-]+\/[\w.-]+$/.test(entry.repo) ? entry.repo : '';
       return `
         <article class="card${entry.kind === 'sdk' ? ' card-sdk' : ''}">
           <div class="card-top">
-            <h2>${entry.displayName || entry.id}</h2>
-            <span class="version">v${entry.version || '?'}</span>
+            <h3>${escapeHtml(entry.displayName || entry.id)}</h3>
+            <span class="version">v${escapeHtml(entry.version || '?')}</span>
           </div>
-          <p class="description">${entry.description || ''}</p>
+          <p class="description">${escapeHtml(entry.description || '')}</p>
           ${minHost}
           <div class="actions">
             <a class="btn primary" href="${installHref(entry)}">${installLabel}</a>
-            ${entry.repo ? `<a class="btn" href="https://github.com/${entry.repo}" target="_blank" rel="noopener">GitHub</a>` : ''}
+            ${repo ? `<a class="btn" href="https://github.com/${repo}" target="_blank" rel="noopener">GitHub</a>` : ''}
           </div>
         </article>`;
+    }
+
+    function escapeHtml(value) {
+      const text = document.createElement('span');
+      text.textContent = value;
+      return text.innerHTML;
     }
 
     function renderCatalog(data) {
@@ -55,7 +85,7 @@
       modules.sort((a, b) => (a.displayName || a.id).localeCompare(b.displayName || b.id, 'ru'));
 
       if (!entries.length) {
-        document.getElementById('fallback').hidden = false;
+        showCatalogMessage('В каталоге пока нет модулей.');
         return;
       }
 
@@ -66,20 +96,72 @@
         html += '</div></section>';
       }
       if (modules.length) {
-        html += '<section class="section"><h2 class="section-title">Modules</h2><div class="grid section-grid">';
+        html += '<section class="section"><h2 class="section-title">Модули</h2><div class="grid section-grid">';
         html += modules.map(m => renderCard(m, 'Установить в OSC Hub')).join('');
         html += '</div></section>';
       }
       root.innerHTML = html;
     }
 
-    fetch(`modules.json?_=${Date.now()}`, { cache: 'no-store' })
-      .then(r => {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      })
-      .then(renderCatalog)
-      .catch(() => { document.getElementById('fallback').hidden = false; });
+    const sections = {
+      hub: document.getElementById('hub'),
+      modules: document.getElementById('modules')
+    };
+    const tabs = Array.from(document.querySelectorAll('.tabs a'));
+    const catalog = document.getElementById('catalog');
+    let catalogRequest;
+    let releaseRequest;
+
+    function showCatalogMessage(message) {
+      const fallback = document.getElementById('fallback');
+      fallback.textContent = message;
+      fallback.hidden = false;
+    }
+
+    function loadCatalog() {
+      if (catalogRequest) return;
+      document.getElementById('fallback').hidden = true;
+      catalog.setAttribute('aria-busy', 'true');
+      catalogRequest = fetch('modules.json', { cache: 'no-store' })
+        .then(response => {
+          if (!response.ok) throw new Error(response.status);
+          return response.json();
+        })
+        .then(renderCatalog)
+        .catch(() => {
+          catalogRequest = undefined;
+          showCatalogMessage('Не удалось загрузить каталог.');
+        })
+        .finally(() => catalog.setAttribute('aria-busy', 'false'));
+    }
+
+    function loadDownloads() {
+      releaseRequest ??= fetch('https://api.github.com/repos/OSC-Hub-Modules/OSC_Hub/releases/latest')
+        .then(response => response.ok ? response.json() : null)
+        .then(release => {
+          if (!Array.isArray(release?.assets)) return;
+          for (const id of ['download-windows', 'download-linux']) {
+            const link = document.getElementById(id);
+            const name = new URL(link.href).pathname.split('/').pop();
+            link.hidden = !release.assets.some(asset => asset.name === name);
+          }
+        })
+        .catch(() => {});
+    }
+
+    function selectSection() {
+      const selected = location.hash === '#modules' ? 'modules' : 'hub';
+      for (const [id, section] of Object.entries(sections)) section.hidden = id !== selected;
+      for (const tab of tabs) {
+        if (tab.hash === `#${selected}`) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      }
+      if (selected === 'modules') loadCatalog();
+      else loadDownloads();
+    }
+
+    window.addEventListener('hashchange', selectSection);
+    selectSection();
   </script>
 </body>
 </html>

@@ -22,9 +22,32 @@ body { margin: 0; }
 
 .subtitle a { color: #5b8def; }
 
+[hidden] { display: none !important; }
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  border-bottom: 1px solid #2a3140;
+}
+
+.tabs a {
+  padding: 0.55rem 0.85rem;
+  color: #aab2c0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs a[aria-current="page"] {
+  color: #e8eaed;
+  border-color: #5b8def;
+}
+
+.tabs a:hover { color: #e8eaed; }
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -68,7 +91,8 @@ body { margin: 0; }
   gap: 0.5rem;
 }
 
-.card h2 {
+.card h2,
+.card h3 {
   margin: 0;
   font-size: 1.1rem;
 }
