@@ -1,5 +1,5 @@
-const version = "9799a0a0160f6fe2";
-const files = ["index.html","favicon.svg","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-CjdzB1Rw.css","assets/index-B9Qlw-3h.js"];
+const version = "77d530b5e4950cf4";
+const files = ["index.html","favicon.svg","manifest.webmanifest","icon-192.png","icon-512.png","assets/index-CSKPVLPO.css","assets/index-C0ads621.js"];
 const scope = self.registration.scope;
 const cachePrefix = `osc-hub-shell:${scope}:`;
 const cacheName = cachePrefix + version;
