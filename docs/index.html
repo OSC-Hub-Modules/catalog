@@ -15,20 +15,17 @@
         <a href="#modules">Модули</a>
       </nav>
     </header>
-    <section id="hub" class="grid" aria-label="Хаб">
-      <article class="card">
-        <h2>Установить хаб</h2>
+    <section id="hub" class="section" aria-label="Хаб">
+      <iframe id="hub-panel" title="Панель OSC Hub" class="hub-panel"
+        allow="local-network; loopback-network; local-network-access"></iframe>
+      <article id="download" class="card hub-download" hidden>
+        <h2>Скачать хаб</h2>
         <p class="description">Скачайте архив для своей системы, распакуйте его и запустите <code>OSC.Hub.Launcher</code>. Если хосту нужна среда .NET, лаунчер предложит её установить.</p>
         <div class="actions">
           <a id="download-windows" class="btn primary" hidden>Windows x64</a>
           <a id="download-linux" class="btn primary" hidden>Linux x64</a>
           <a class="btn" href="https://github.com/mihannnik/OSC-Hub/releases">Релизы на GitHub</a>
         </div>
-      </article>
-      <article class="card">
-        <h2>Веб-панель</h2>
-        <p class="description">Панель подключается к запущенному хабу с поддержкой PWA. Её можно установить как приложение из меню Chrome или Edge.</p>
-        <a class="btn primary" href="./panel/">Открыть панель</a>
       </article>
     </section>
     <section id="modules" class="section" aria-label="Модули" hidden>
@@ -97,7 +94,7 @@
       }
       if (modules.length) {
         html += '<section class="section"><h2 class="section-title">Модули</h2><div class="grid section-grid">';
-        html += modules.map(m => renderCard(m, 'Установить в OSC Hub')).join('');
+        html += modules.map(m => renderCard(m, 'Установить')).join('');
         html += '</div></section>';
       }
       root.innerHTML = html;
@@ -109,6 +106,10 @@
     };
     const tabs = Array.from(document.querySelectorAll('.tabs a'));
     const catalog = document.getElementById('catalog');
+    const panel = document.getElementById('hub-panel');
+    const downloads = document.getElementById('download');
+    let panelState = 'checking';
+    let panelObserver;
     let catalogRequest;
     let releaseRequest;
 
@@ -162,9 +163,38 @@
         if (tab.hash === `#${selected}`) tab.setAttribute('aria-current', 'page');
         else tab.removeAttribute('aria-current');
       }
-      if (selected === 'modules') loadCatalog();
-      else loadDownloads();
+      if (selected === 'modules') {
+        loadCatalog();
+      } else {
+        if (!panel.hasAttribute('src')) {
+          const port = new URLSearchParams(location.search).get('port');
+          panel.src = port ? `./panel/?port=${encodeURIComponent(port)}` : './panel/';
+        }
+        updateDownloads();
+      }
     }
+
+    function updateDownloads() {
+      downloads.hidden = panelState !== 'offline' && location.hash !== '#download';
+      if (!downloads.hidden) loadDownloads();
+    }
+
+    panel.addEventListener('load', () => {
+      panelObserver?.disconnect();
+      const root = panel.contentDocument?.getElementById('root');
+      if (!root) return;
+      panelObserver = new ResizeObserver(() => {
+        panel.style.height = `${Math.ceil(root.getBoundingClientRect().height + 4)}px`;
+      });
+      panelObserver.observe(root);
+    });
+
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.source !== panel.contentWindow ||
+          event.data?.type !== 'osc-hub-panel-state') return;
+      panelState = event.data.state;
+      updateDownloads();
+    });
 
     window.addEventListener('hashchange', selectSection);
     selectSection();
