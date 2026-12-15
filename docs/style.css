@@ -47,6 +47,10 @@ body { margin: 0; }
 
 .hub-panel { display: block; width: 100%; height: 160px; border: 0; }
 .hub-download { margin-top: 1rem; }
+.download-platforms { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+.download-platforms .actions { margin-top: 0.5rem; }
+.hub-download .download-release { margin: 1rem 0 0; }
+.download-release a { color: #aab2c0; }
 
 .grid {
   display: grid;

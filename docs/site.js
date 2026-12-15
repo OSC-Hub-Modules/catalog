@@ -1,3 +1,6 @@
+const hubRelease = 'https://github.com/mihannnik/OSC-Hub/releases/tag/1.1';
+const hubDownloads = 'https://github.com/mihannnik/OSC-Hub/releases/download/1.1';
+
 document.querySelector('main').innerHTML = `
   <header class="header">
     <h1>OSC Hub</h1>
@@ -11,12 +14,24 @@ document.querySelector('main').innerHTML = `
       allow="local-network; loopback-network; local-network-access"></iframe>
     <article id="download" class="card hub-download" hidden>
       <h2>Скачать хаб</h2>
-      <p class="description">Скачайте архив для своей системы, распакуйте его и запустите <code>OSC.Hub.Launcher</code>. Если хосту нужна среда .NET, лаунчер предложит её установить.</p>
-      <div class="actions">
-        <a id="download-windows" class="btn primary" hidden>Windows x64</a>
-        <a id="download-linux" class="btn primary" hidden>Linux x64</a>
-        <a class="btn" href="https://github.com/mihannnik/OSC-Hub/releases">Релизы на GitHub</a>
+      <p class="description">Скачайте лаунчер и ZIP для своей системы и положите их в одну папку. При запуске лаунчер сам распакует хаб. На Linux сначала выполните <code>chmod +x OSC.Hub.Launcher</code>.</p>
+      <div class="download-platforms">
+        <section aria-labelledby="download-windows">
+          <h3 id="download-windows">Windows x64</h3>
+          <div class="actions">
+            <a class="btn primary" href="${hubDownloads}/OSC.Hub.Launcher.exe">Лаунчер</a>
+            <a class="btn" href="${hubDownloads}/OSC_Hub-win-x64.zip">ZIP с хабом</a>
+          </div>
+        </section>
+        <section aria-labelledby="download-linux">
+          <h3 id="download-linux">Linux x64</h3>
+          <div class="actions">
+            <a class="btn primary" href="${hubDownloads}/OSC.Hub.Launcher">Лаунчер</a>
+            <a class="btn" href="${hubDownloads}/OSC_Hub-linux-x64.zip">ZIP с хабом</a>
+          </div>
+        </section>
       </div>
+      <p class="meta download-release"><a href="${hubRelease}">Релиз 1.1 на GitHub</a></p>
     </article>
   </section>
   <section id="modules" class="section" aria-label="Модули" hidden>
@@ -101,7 +116,6 @@ const downloads = document.getElementById('download');
 let panelState = 'checking';
 let panelObserver;
 let catalogRequest;
-let releaseRequest;
 
 function showCatalogMessage(message) {
   const fallback = document.getElementById('fallback');
@@ -126,26 +140,6 @@ function loadCatalog() {
     .finally(() => catalog.setAttribute('aria-busy', 'false'));
 }
 
-function loadDownloads() {
-  releaseRequest ??= fetch('https://api.github.com/repos/mihannnik/OSC-Hub/releases/latest')
-    .then(response => response.ok ? response.json() : null)
-    .then(release => {
-      if (!Array.isArray(release?.assets)) return;
-      const windows = release.assets.find(asset => asset.name === 'OSC_Hub-win-x64.zip')
-        ?? release.assets.find(asset => /-win-x64-self-contained\.zip$/i.test(asset.name))
-        ?? release.assets.find(asset => /-win-x64-framework-dependent\.zip$/i.test(asset.name));
-      const linux = release.assets.find(asset => asset.name === 'OSC_Hub-linux-x64.tar.gz');
-      for (const [id, asset] of [['download-windows', windows], ['download-linux', linux]]) {
-        if (!asset?.browser_download_url?.startsWith('https://github.com/mihannnik/OSC-Hub/releases/download/'))
-          continue;
-        const link = document.getElementById(id);
-        link.href = asset.browser_download_url;
-        link.hidden = false;
-      }
-    })
-    .catch(() => {});
-}
-
 function selectSection() {
   const selected = location.hash === '#modules' ? 'modules' : 'hub';
   for (const [id, section] of Object.entries(sections)) section.hidden = id !== selected;
@@ -168,7 +162,6 @@ function selectSection() {
 
 function updateDownloads() {
   downloads.hidden = panelState !== 'offline' && location.hash !== '#download';
-  if (!downloads.hidden) loadDownloads();
 }
 
 panel.addEventListener('load', () => {
