@@ -127,11 +127,13 @@ function loadCatalog() {
   if (catalogRequest) return;
   document.getElementById('fallback').hidden = true;
   catalog.setAttribute('aria-busy', 'true');
-  catalogRequest = fetch(new URL('./modules.json', import.meta.url), { cache: 'no-store' })
-    .then(response => {
-      if (!response.ok) throw new Error(response.status);
-      return response.json();
-    })
+  async function fetchCatalog(url, options) {
+    const response = await fetch(url, { cache: 'no-store', ...options });
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }
+  catalogRequest = fetchCatalog('https://raw.githubusercontent.com/OSC-Hub-Modules/catalog/main/docs/modules.json', { signal: AbortSignal.timeout(3500) })
+    .catch(() => fetchCatalog(new URL('./modules.json', import.meta.url)))
     .then(renderCatalog)
     .catch(() => {
       catalogRequest = undefined;

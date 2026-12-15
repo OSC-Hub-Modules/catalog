@@ -1,73 +1,79 @@
-﻿{
-    "osc-chatbox":  {
-                        "kind":  "module",
-                        "displayName":  "OSC Chatbox",
-                        "description":  "OSC Chatbox",
-                        "version":  "1.0.2",
-                        "repo":  "OSC-Hub-Modules/osc-chatbox",
-                        "url":  "https://github.com/OSC-Hub-Modules/osc-chatbox/releases/download/v1.0.2/osc-chatbox.hubmodule",
-                        "sha256":  "6cddeaf2ae4d59d82c4ed92dfbdba990ff0ad49d7ddac3885214f84f6841dbe2",
-                        "publishedAt":  "2026-07-06"
-                    },
-    "osc-hub-abstractions":  {
-                                 "kind":  "sdk",
-                                 "displayName":  "OSC Hub SDK",
-                                 "description":  "Platform SDK (OSC.Hub.Abstractions)",
-                                 "version":  "1.0.1",
-                                 "repo":  "OSC-Hub-Modules/osc-hub-abstractions",
-                                 "url":  "https://github.com/OSC-Hub-Modules/osc-hub-abstractions/releases/download/v1.0.1/osc-hub-abstractions.hubsdk",
-                                 "sha256":  "3b2c2c7fb4ba5fe95cde223e91505249b83c5b0024a77bb24dd85bf9c1dbcf5a",
-                                 "publishedAt":  "2026-07-06",
-                                 "minHostVersion":  "1.0.0"
-                             },
-    "steamvr":  {
-                    "kind":  "module",
-                    "displayName":  "SteamVR",
-                    "description":  "SteamVR",
-                    "version":  "1.0.0",
-                    "repo":  "OSC-Hub-Modules/steamvr",
-                    "url":  "https://github.com/OSC-Hub-Modules/steamvr/releases/download/v1.0.0/steamvr.hubmodule",
-                    "sha256":  "2bec3d102dc9f0ef95ec38b1007f49cd0744babf1f2d352df567213bc98c4920",
-                    "publishedAt":  "2026-07-06"
-                },
-    "headset-battery":  {
-                            "kind":  "module",
-                            "displayName":  "Headset Battery",
-                            "description":  "Headset Battery",
-                            "version":  "1.0.0",
-                            "repo":  "OSC-Hub-Modules/headset-battery",
-                            "url":  "https://github.com/OSC-Hub-Modules/headset-battery/releases/download/v1.0.0/headset-battery.hubmodule",
-                            "sha256":  "36504321d0e0c51a994bd90519f82c316e7c54489ac723f16f0a1ec0d7dfc084",
-                            "publishedAt":  "2026-07-06"
-                        },
-    "heartrate":  {
-                      "kind":  "module",
-                      "displayName":  "Heart Rate",
-                      "description":  "Heart Rate",
-                      "version":  "1.0.0",
-                      "repo":  "OSC-Hub-Modules/heartrate",
-                      "url":  "https://github.com/OSC-Hub-Modules/heartrate/releases/download/v1.0.0/heartrate.hubmodule",
-                      "sha256":  "76ed18448bbecfedac683a759c3802c50e2cef6950478ba9273d339fad3eef97",
-                      "publishedAt":  "2026-07-06"
-                  },
-    "avatar-presets":  {
-                           "kind":  "module",
-                           "displayName":  "Avatar Presets",
-                           "description":  "Avatar Presets",
-                           "version":  "1.0.0",
-                           "repo":  "OSC-Hub-Modules/avatar-presets",
-                           "url":  "https://github.com/OSC-Hub-Modules/avatar-presets/releases/download/v1.0.0/avatar-presets.hubmodule",
-                           "sha256":  "d8c6df6eb8c205342b12a76d9b0be28fc95f0514bfb3f9bc5f64e4cb0ab99e24",
-                           "publishedAt":  "2026-07-06"
-                       },
-    "vrcx-db":  {
-                    "kind":  "module",
-                    "displayName":  "VRCX Database",
-                    "description":  "VRCX Database",
-                    "version":  "1.0.0",
-                    "repo":  "OSC-Hub-Modules/vrcx-db",
-                    "url":  "https://github.com/OSC-Hub-Modules/vrcx-db/releases/download/v1.0.0/vrcx-db.hubmodule",
-                    "sha256":  "d07fbdd7683846bc8f69a78fc5e59e9d186efe589d65121bd76c796e03beb13f",
-                    "publishedAt":  "2026-07-06"
-                }
+{
+    "osc-chatbox": {
+        "kind": "module",
+        "displayName": "OSC Chatbox",
+        "description": "OSC Chatbox",
+        "version": "1.0.3",
+        "repo": "OSC-Hub-Modules/osc-chatbox",
+        "url": "https://github.com/OSC-Hub-Modules/osc-chatbox/releases/download/v1.0.3/osc-chatbox.hubmodule",
+        "sha256": "30ed38e30765d70cf10c29f0b3372911beb5b8c6bae9dff469c18058e656bffa",
+        "publishedAt": "2026-12-15",
+        "assetSha256": "d49beb0fcc0d74dc825f929cf6e2a8a628b3e1b72b76e91e49bf7da9b3e8123a"
+    },
+    "osc-hub-abstractions": {
+        "kind": "sdk",
+        "displayName": "OSC Hub SDK",
+        "description": "Platform SDK (OSC.Hub.Abstractions)",
+        "version": "1.0.1",
+        "repo": "OSC-Hub-Modules/osc-hub-abstractions",
+        "url": "https://github.com/OSC-Hub-Modules/osc-hub-abstractions/releases/download/v1.0.1/osc-hub-abstractions.hubsdk",
+        "sha256": "3b2c2c7fb4ba5fe95cde223e91505249b83c5b0024a77bb24dd85bf9c1dbcf5a",
+        "publishedAt": "2026-07-06",
+        "minHostVersion": "1.0.0"
+    },
+    "steamvr": {
+        "kind": "module",
+        "displayName": "SteamVR",
+        "description": "SteamVR",
+        "version": "1.0.1",
+        "repo": "OSC-Hub-Modules/steamvr",
+        "url": "https://github.com/OSC-Hub-Modules/steamvr/releases/download/v1.0.1/steamvr.hubmodule",
+        "sha256": "b97f5776b6bfec4afbd9a1ede9bebf33e1ec64f18e2e7579b1441ed1466081b8",
+        "publishedAt": "2026-12-15",
+        "assetSha256": "12183b7e5962805cc10ba3ebf92f5a8982890e76c6d3ec201506678c841d992d"
+    },
+    "headset-battery": {
+        "kind": "module",
+        "displayName": "Headset Battery",
+        "description": "Headset Battery",
+        "version": "1.0.1",
+        "repo": "OSC-Hub-Modules/headset-battery",
+        "url": "https://github.com/OSC-Hub-Modules/headset-battery/releases/download/v1.0.1/headset-battery.hubmodule",
+        "sha256": "495c8b06a1d5d40de85e479c662ae72796666afd31729fc50d378b3d458cbe5e",
+        "publishedAt": "2026-12-15",
+        "assetSha256": "fa90d14f35f01b515d23a577c1eed3388dc83859005affec1c2e41dbea1b5876"
+    },
+    "heartrate": {
+        "kind": "module",
+        "displayName": "Heart Rate",
+        "description": "Heart Rate",
+        "version": "1.0.1",
+        "repo": "OSC-Hub-Modules/heartrate",
+        "url": "https://github.com/OSC-Hub-Modules/heartrate/releases/download/v1.0.1/heartrate.hubmodule",
+        "sha256": "d28a832eb6cd2406ec736e54dd646dc1919f2c79a5aba989ff227e5bce8fce07",
+        "publishedAt": "2026-12-15",
+        "assetSha256": "c7612b8268d97400f1ea591561101b23c73f553fee5620dde20e5b30f1b99471"
+    },
+    "avatar-presets": {
+        "kind": "module",
+        "displayName": "Avatar Presets",
+        "description": "Avatar Presets",
+        "version": "1.0.0",
+        "repo": "OSC-Hub-Modules/avatar-presets",
+        "url": "https://github.com/OSC-Hub-Modules/avatar-presets/releases/download/v1.0.0/avatar-presets.hubmodule",
+        "sha256": "d8c6df6eb8c205342b12a76d9b0be28fc95f0514bfb3f9bc5f64e4cb0ab99e24",
+        "publishedAt": "2026-07-06",
+        "assetSha256": "f14585e031faab020a38d1960b03159040dd1d4adb0ab3a7f89de3a05d61f2d7"
+    },
+    "vrcx-db": {
+        "kind": "module",
+        "displayName": "VRCX Database",
+        "description": "VRCX Database",
+        "version": "1.0.1",
+        "repo": "OSC-Hub-Modules/vrcx-db",
+        "url": "https://github.com/OSC-Hub-Modules/vrcx-db/releases/download/v1.0.1/vrcx-db.hubmodule",
+        "sha256": "ad1369b51a72a5057957721ce4673d7d8fe875e922e0e43c9e5c61dcd4b9b520",
+        "publishedAt": "2026-12-15",
+        "assetSha256": "02206f3ec2244902ac21f9399b38d811f505dc2b85d7a5ae7ffbfbc8745290f4"
+    }
 }
