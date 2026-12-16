@@ -6,11 +6,32 @@
   <meta name="theme-color" content="#0f1115">
   <title>OSC Hub</title>
   <link rel="stylesheet" href="/catalog/style.css">
-  <script type="module" src="/catalog/site.js"></script>
+  <link rel="manifest" href="/app.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/catalog/panel/favicon.svg">
+  <style>
+    .home-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem 1rem;
+    }
+    .home-title-row h1 { margin: 0; }
+    .pwa-install { margin-inline-start: auto; text-align: end; }
+    .pwa-install button { font: inherit; cursor: pointer; }
+    .pwa-install p { max-width: 24rem; margin: 0.5rem 0 0; color: #aab2c0; }
+  </style>
+  <script type="module" src="/install.js"></script>
 </head>
 <body>
   <main class="page">
     <noscript><p class="fallback">Для подключения к хабу и загрузки списка модулей включите JavaScript.</p></noscript>
   </main>
+  <template id="pwa-install-template">
+    <div class="pwa-install" hidden>
+      <button class="btn" type="button" aria-controls="pwa-install-help" aria-expanded="false">Установить приложение</button>
+      <p id="pwa-install-help" hidden>Откройте эту страницу в Chrome или Edge и выберите установку приложения в меню браузера.</p>
+    </div>
+  </template>
 </body>
 </html>
